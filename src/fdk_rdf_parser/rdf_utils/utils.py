@@ -95,11 +95,12 @@ def value_translations(
 
 
 def resource_list(graph: Graph, subject: URIRef, predicate: URIRef) -> List[Any]:
-    values = []
+    """TODO: Implement this function"""
+    resources = []
     for obj in graph.objects(subject, predicate):
-        values.append(obj)
-    values.sort()
-    return values
+        if not isinstance(obj, BNode):
+            resources.append(obj)
+    return resources
 
 
 def uri_or_identifier_list(graph: Graph, subjects: List[URIRef]) -> Optional[List[str]]:
