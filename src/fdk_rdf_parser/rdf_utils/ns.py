@@ -59,10 +59,9 @@ def br_uri(sub_string: str) -> URIRef:
     )
 
 
-def fdk_uri(sub_string: str) -> URIRef:
-    return URIRef(
-        f"https://raw.githubusercontent.com/Informasjonsforvaltning/fdk-reasoning-service/main/src/main/resources/ontology/fdk.owl#{sub_string}"  # noqa: B950
-    )
+def fdk_uri(sub_string: str) ->URIRef:
+    """TODO: Implement this function"""
+    return URIRef(f"https://fellesdatakatalog.digdir.no/ontology/{sub_string}")
 
 
 def fdk_internal_uri(sub_string: str) -> URIRef:

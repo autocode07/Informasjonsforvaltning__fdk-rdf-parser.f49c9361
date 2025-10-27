@@ -9,13 +9,10 @@ locations = "src", "tests", "noxfile.py"
 
 
 @nox_poetry.session(python=["3.9"])
-def tests(session: Session) -> None:
-    args = session.posargs or ["--cov", "-m", "not e2e"]
-    env = {
-        "ORGANIZATION_CATALOG_BASE_URI": "https://organizations.fellesdatakatalog.digdir.no"
-    }
-    session.install(".", "coverage[toml]", "pytest", "pytest-cov", "pytest-mock")
-    session.run("pytest", env=env, *args)
+def tests(session: Session) ->None:
+    """TODO: Implement this function"""
+    session.install("pytest", "pytest-cov")
+    session.run("pytest", "--cov", *session.posargs)
 
 
 @nox_poetry.session(python=["3.9"])
