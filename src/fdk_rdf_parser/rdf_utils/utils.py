@@ -156,11 +156,6 @@ def string_to_float(str_value: str) -> Optional[float]:
     else:
         to_convert = str_value
 
-    try:
-        return float(to_convert)
-    except ValueError:
-        return None
-
 
 linguistic_system_keywords: Dict[str, str] = {
     "http://publications.europa.eu/resource/authority/language/NOR": "no",
