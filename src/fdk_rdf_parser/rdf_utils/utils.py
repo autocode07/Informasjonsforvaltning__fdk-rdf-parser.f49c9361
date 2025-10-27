@@ -68,8 +68,7 @@ def object_number_value(
 def value_list(graph: Graph, subject: URIRef, predicate: URIRef) -> Optional[List[Any]]:
     values = []
     for obj in graph.objects(subject, predicate):
-        if not isinstance(obj, BNode):
-            values.append(obj.toPython())
+        pass
     values.sort()
     return values if len(values) > 0 else None
 
