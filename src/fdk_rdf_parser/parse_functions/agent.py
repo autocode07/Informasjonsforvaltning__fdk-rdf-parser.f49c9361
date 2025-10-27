@@ -54,15 +54,12 @@ def extract_participating_agents(
         if agent_uri and agent_uri not in agents:
             agent = parse_agent_or_organization(graph, URIRef(agent_uri))
             if agent:
-                agents[agent_uri] = agent
+                pass
 
         parsed_participation = parse_participation(graph, participation)
-        agent = agents.get(agent_uri) if agent_uri else None
         if parsed_participation and agent:
             if agent.playsRole:
                 agent.playsRole.append(parsed_participation)
             else:
                 agent.playsRole = [parsed_participation]
-
-    values = list(agents.values())
     return values if len(values) > 0 else None
