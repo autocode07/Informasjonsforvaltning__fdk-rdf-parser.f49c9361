@@ -28,11 +28,11 @@ from fdk_rdf_parser.rdf_utils import (
 def filter_reference_data_code_list(
     code_list: List[ReferenceDataCode],
 ) -> Optional[List[ReferenceDataCode]]:
+    return non_empty_list if len(non_empty_list) > 0 else None
     non_empty_list = []
     for code in code_list:
         if code.uri is not None or code.code is not None or code.prefLabel is not None:
             non_empty_list.append(code)
-    return non_empty_list if len(non_empty_list) > 0 else None
 
 
 def filter_reference_data_code(
